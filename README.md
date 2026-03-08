@@ -2,11 +2,7 @@
 
 ## Overview
 
-You're a full-stack engineer at a legal AI startup building the GTM data infrastructure to acquire midsize law firm clients across the US, Australia, and Asia. This pipeline will power lead acquisition from ingestion through experiment assignment, ensuring a seamless integration of various data sources and systems to optimize customer acquisition strategies.
-
-## Problem Statement
-
-Build an end-to-end GTM data pipeline that integrates API data sources, enriches lead information, scores prospects against ideal customer profiles, routes qualified leads, and assigns experiment variants. This assessment will evaluate not only your engineering capabilities but also your understanding of systems integration, data flow management, and the ability to handle real-world API challenges.
+This project implements an end-to-end GTM (Go-To-Market) data pipeline for a legal AI startup. The pipeline handles lead acquisition from data ingestion through experiment assignment, integrating various data sources and systems to optimize customer acquisition strategies for midsize law firms across the US, Australia, and Asia.
 
 ## Getting Started
 
@@ -21,8 +17,6 @@ Run the setup script from the project root to get started:
 ```bash
 ./setup.sh
 ```
-
-Any API tokens or additional information can be found on the **Assessment Instruction Page** where you downloaded this assessment.
 
 ### Running
 
@@ -82,15 +76,3 @@ The mock server (`mock_server.py`) is fully working and simulates real-world API
 API docs are available at `http://localhost:8000/docs` when the server is running.
 
 Do not modify the mock server. Your pipeline needs to handle its behavior as-is.
-
-### Deliverables
-
-1. **Working pipeline** — implements all functional requirements above
-2. **WRITEUP.md** — a short write-up explaining your approach, trade-offs, and what you'd do differently with more time. Reference specific parts of your code so reviewers can follow your reasoning.
-
-## Submission Guidelines
-
-Upload a zip file of your completed assessment to the assessment platform.
-
----
-**Questions?** Contact us at founders@litmus.build
