@@ -1,29 +1,21 @@
 """
-Lead routing system for qualified prospects.
+Lead routing logic based on ICP score.
 """
 from typing import Dict, Any
 
-class LeadRouter:
-    """Routes qualified leads to appropriate sales representatives."""
-
-    def __init__(self, config: Dict[str, Any]):
-        """
-        Initialize router with routing configuration.
-
-        Args:
-            config: Lead routing configuration
-        """
-        pass
-
+class Router:
+    """Routes leads into categories based on their score."""
+    
+    def __init__(self, config: Dict[str, Any] = None):
+        self.config = config or {}
+        
     def route(self, firm: Dict[str, Any], score: float) -> str:
         """
-        Route a qualified lead based on score and firm data.
-
-        Args:
-            firm: Firm data
-            score: ICP score
-
-        Returns:
-            Route category: "high_priority", "nurture", or "disqualified"
+        Determine the route category for a firm based on its score.
         """
-        pass
+        if score >= 0.8:
+            return "High Intent"
+        elif score >= 0.5:
+            return "Nurture"
+        else:
+            return "Disqualified"
