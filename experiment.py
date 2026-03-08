@@ -1,29 +1,24 @@
 """
-Experiment assignment system for A/B testing.
+A/B experiment assignment deterministically.
 """
+import hashlib
 from typing import Dict, Any
 
-
 class ExperimentAssigner:
-    """Assigns leads to experiment variants."""
-
+    """Assigns leads to email campaign variants."""
+    
     def __init__(self, config: Dict[str, Any]):
+        self.experiments = config.get("experiments", {}).get("email_variants", {})
+        self.variants = list(self.experiments.keys())
+        
+    def assign(self, firm: Dict[str, Any]) -> str:
         """
-        Initialize experiment assigner with configuration.
-
-        Args:
-            config: Experiment configuration
+        Assign a campaign variant deterministically via hash of firm_id.
         """
-        pass
-
-    def assign_variant(self, lead_id: str) -> str:
-        """
-        Assign a lead to an experiment variant.
-
-        Args:
-            lead_id: Unique lead identifier
-
-        Returns:
-            Experiment variant identifier (e.g. "variant_a" or "variant_b")
-        """
-        pass
+        if not self.variants:
+            return "default"
+            
+        firm_id = firm.get("firm_id", "")
+        hash_val = int(hashlib.md5(firm_id.encode('utf-8')).hexdigest(), 16)
+        index = hash_val % len(self.variants)
+        return self.variants[index]
